@@ -153,7 +153,8 @@ function round({ sid, gens, n = 6, model = null, explore = null, learned = '' })
     function end(res) {
       slot.res = res;
       if (slot.scored && res === 'first') got++;
-      if (res === 'first') { streak++; bestStreak = Math.max(bestStreak, streak); } else streak = 0;
+      // a repetition "räknas inte": it neither builds nor breaks the four in a row that makes a station klar
+      if (slot.scored) { if (res === 'first') { streak++; bestStreak = Math.max(bestStreak, streak); } else streak = 0; }
       if (res === 'first' && hints <= 1) level = Math.min(4, lv + 1);
       else if (res === 'shown' || attempts >= 2) level = Math.max(1, lv - 1);
       else level = lv;
