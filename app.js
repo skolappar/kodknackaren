@@ -503,7 +503,7 @@ function gCompose(lv) {
   return { kind: 'num', maxLen: 2,
     prompt: `Ett meddelande krypteras först med nyckel <b>${a}</b> och sedan med nyckel <b>${b}</b>. Vilken <b>enda</b> nyckel (0–28) gör samma sak?`,
     check: (v) => v === r || (v === a + b ? `${a + b} steg är rätt, men nycklarna går bara till 28. Efter Ö börjar det om.` : `Lägg ihop stegen.`),
-    hints: ['Båda krypteringarna flyttar framåt.', `${a} + ${b} = ${a + b} steg.`, `29 steg är ett helt varv och ändrar ingenting. ${a + b} − 29 = ${r}.`],
+    hints: ['Båda krypteringarna flyttar framåt.', `${a} + ${b} = ${a + b} steg.`, a + b >= 29 ? `29 steg är ett helt varv och ändrar ingenting. ${a + b} − 29 = ${r}.` : `29 steg är ett helt varv, men ${a + b} är mindre än 29 – inget helt varv att ta bort. Nyckeln är ${r}.`],
     solution: `(${a} + ${b}) mod 29 = ${r}.`, why: `Två Caesarchiffer efter varandra är ett Caesarchiffer: nycklarna adderas mod 29. Dubbel kryptering ger alltså ingen extra säkerhet.` };
 }
 const CAESAR_MC = [
